@@ -1,0 +1,51 @@
+{
+	"schemaVersion": 1,
+	"id": "aquavanish",
+	"version": "${version}",
+	"name": "AQUAVANISH",
+	"description": "This is an example description! Tell everyone what your mod is about!",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/aquavanish/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "com.aqualantic.aquavanish.AQUAVANISH",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "com.aqualantic.aquavanish.AQUAVANISHClient",
+				"adapter": "kotlin"
+			}
+		],
+		"fabric-datagen": [
+			{
+				"value": "com.aqualantic.aquavanish.AQUAVANISHDataGenerator",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		"aquavanish.mixins.json",
+		{
+			"config": "aquavanish.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.5",
+		"minecraft": "~26.1",
+		"java": ">=25",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
